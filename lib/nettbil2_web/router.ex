@@ -18,6 +18,9 @@ defmodule Nettbil2Web.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    live "/auctions", AuctionLive.Index, :index
+    live "/auctions/:id", AuctionLive.Show, :show
   end
 
   # Other scopes may use custom stacks.

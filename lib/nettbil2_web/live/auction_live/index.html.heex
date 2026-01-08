@@ -1,0 +1,71 @@
+<div class="px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold">Active Car Auctions</h1>
+        <p class="mt-2 text-base-content/70">Browse and bid on premium vehicles</p>
+      </div>
+      <.link
+        patch={~p"/auctions/new"}
+        class="btn btn-primary"
+      >
+        <.icon name="hero-plus" class="h-5 w-5" />
+        Create Auction
+      </.link>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="auctions" phx-update="stream">
+      <div
+        :for={{dom_id, auction} <- @streams.auctions}
+        id={dom_id}
+        class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow"
+      >
+        <figure class="h-48 overflow-hidden">
+          <img
+            src={auction.car.image_url}
+            alt={"#{auction.car.make} #{auction.car.model}"}
+            class="w-full h-full object-cover"
+          />
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title">
+            {auction.car.year} {auction.car.make} {auction.car.model}
+          </h2>
+          <p class="text-sm text-base-content/70 line-clamp-2">
+            {auction.description}
+          </p>
+
+          <div class="mt-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-base-content/60">Current Bid:</span>
+              <span class="text-xl font-bold text-primary">
+                {format_price(auction.current_price || auction.starting_price)}
+              </span>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-base-content/60">Time Remaining:</span>
+              <span class="text-sm font-semibold badge badge-warning">
+                {time_remaining(auction.end_time)}
+              </span>
+            </div>
+
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-base-content/60">Bids:</span>
+              <span class="font-medium">{length(auction.bids)}</span>
+            </div>
+          </div>
+
+          <div class="card-actions justify-end mt-4">
+            <.link
+              navigate={~p"/auctions/#{auction.id}"}
+              class="btn btn-primary btn-block"
+            >
+              View Details & Bid
+            </.link>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
